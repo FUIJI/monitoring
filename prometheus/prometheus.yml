@@ -1,0 +1,27 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: cadvisor
+    static_configs:
+      - targets: ['monitoring-cadvisor:8080']
+
+  - job_name: node
+    static_configs:
+      - targets: ['monitoring-node-exporter:9100']
+
+  # ── Phase 2 (add later) ──────────────────────────────
+  # - job_name: redis
+  #     static_configs: [{ targets: ['redis-exporter:9121'] }]
+  # - job_name: postgres
+  #     static_configs: [{ targets: ['postgres-exporter:9187'] }]
+  # - job_name: celery
+  #     static_configs: [{ targets: ['celery-exporter:9808'] }]
+  # - job_name: minio
+  #     metrics_path: /minio/v2/metrics/cluster
+  #     static_configs: [{ targets: ['minio:9000'] }]
